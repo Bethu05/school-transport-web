@@ -19,6 +19,7 @@ services:
       args:
         VITE_API_URL: ${VITE_API_URL:?Set VITE_API_URL}
         VITE_REALTIME_URL: ${VITE_REALTIME_URL:-http://localhost:3002}
+        VITE_ODOO_URL: ${VITE_ODOO_URL:-http://localhost:8069}
 
         VITE_MAPBOX_ACCESS_TOKEN: ${VITE_MAPBOX_ACCESS_TOKEN:?Set VITE_MAPBOX_ACCESS_TOKEN}
         VITE_MAPBOX_STYLE: ${VITE_MAPBOX_STYLE:-mapbox://styles/mapbox/streets-v12}

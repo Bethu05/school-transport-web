@@ -7,6 +7,7 @@ COPY . .
 
 ARG VITE_API_URL
 ARG VITE_REALTIME_URL
+ARG VITE_ODOO_URL
 ARG ALLOW_LOCAL_URLS=false
 RUN test -n "$VITE_API_URL" && test -n "$VITE_REALTIME_URL" \
     && npm run build \
