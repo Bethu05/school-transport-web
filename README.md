@@ -1,5 +1,16 @@
 # React + TypeScript + Vite
 
+## Platform Odoo link
+
+Set the public, browser-accessible `VITE_ODOO_URL` to the Odoo base URL at
+build time, for example `https://demo-erp.sirb-labs.co.ke` for Demo. Configure
+the appropriate URL separately in Coolify or the restricted environment file
+for each environment, then rebuild the web image. Local Docker Development
+defaults to `http://localhost:8069`. HTTPS is required except for localhost
+and 127.0.0.1; an unset or invalid URL shows a configuration notice instead of
+a link. All platform roles see the link, but Odoo authentication and
+authorization remain independent.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

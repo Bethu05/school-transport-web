@@ -1,8 +1,16 @@
 import type { ReactNode } from "react";
 
-import { AdminPanelSettingsRounded, LogoutRounded } from "@mui/icons-material";
+import {
+  AdminPanelSettingsRounded,
+  LaunchRounded,
+  LogoutRounded,
+} from "@mui/icons-material";
 
 import { Box, Button, Divider, Stack, Typography } from "@mui/material";
+
+import { getOdooLoginUrl } from "./odooUrl";
+
+const odooLoginUrl = getOdooLoginUrl(import.meta.env.VITE_ODOO_URL);
 
 export interface PlatformSidebarItem {
   label: string;
@@ -197,6 +205,33 @@ export function PlatformSidebar({
           );
         })}
       </Stack>
+
+      {odooLoginUrl ? (
+        <Button
+          component="a"
+          href={odooLoginUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          startIcon={<LaunchRounded />}
+          fullWidth
+          sx={{
+            mt: 1,
+            justifyContent: "flex-start",
+            px: 1,
+            color: "text.secondary",
+            fontSize: 10.5,
+            fontWeight: 700,
+            "& .MuiSvgIcon-root": { fontSize: 16.5 },
+            "&:hover": { bgcolor: "rgba(255, 255, 255, 0.075)", color: "common.white" },
+          }}
+        >
+          Access Odoo ERP
+        </Button>
+      ) : (
+        <Typography sx={{ mt: 1, px: 1, color: "text.secondary", fontSize: 9 }}>
+          Odoo ERP URL is not configured or is invalid.
+        </Typography>
+      )}
 
       <Box
         sx={{
